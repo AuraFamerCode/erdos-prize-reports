@@ -1,0 +1,50 @@
+{
+  "problem": "Erdos 647",
+  "question": "exists n > 24 with max_{m<n}(m+tau(m)) <= n+2",
+  "reference": "https://www.erdosproblems.com/647",
+  "literature_frontiers": [
+    {
+      "bound": "10^9",
+      "evidence": "kernel-checked exclusion certificate",
+      "source": "Mian and Siddique, arXiv:2608.17880",
+      "url": "https://arxiv.org/abs/2608.17880"
+    },
+    {
+      "bound": "10^13",
+      "evidence": "kernel-checked exclusion reported in the forum; not a published arXiv paper",
+      "source": "eerot, Erdős Problems forum post 9284",
+      "url": "https://www.erdosproblems.com/forum/thread/647#post-9284"
+    },
+    {
+      "bound": "10^22",
+      "evidence": "uncertified computation",
+      "source": "Daniel Veljjanoski, repository and Erdős Problems forum thread",
+      "url": "https://github.com/veljjanoski/erdos647"
+    }
+  ],
+  "oeis_A087280": {
+    "scope": "equality cases max_{m<n}(m+tau(m)) = n+2; this is not the full <= n+2 question",
+    "terms_found": [5, 8, 10, 12, 24]
+  },
+  "my_computation": {
+    "search_c_to": 10000000000,
+    "search_c_tested_candidate_n_through": 10000000001,
+    "search_c_valid_n_beyond_24": [],
+    "search_c_seconds": 84,
+    "python_independent_to": 10000000,
+    "python_tested_candidate_n_through": 10000001,
+    "python_valid_n_beyond_24": [],
+    "valid_n_all_found": [2, 3, 4, 5, 6, 8, 10, 12, 24],
+    "valid_n_with_equality_max_eq_n_plus_2": [5, 8, 10, 12, 24],
+    "consistency_with_oeis": true
+  },
+  "lean": {
+    "file": "Exclusion.lean",
+    "toolchain": "leanprover--lean4---v4.33.1",
+    "theorem": "Erdos647.no_valid : 24 < n -> n <= 500 -> not (forall m < n, m + tau m <= n + 2)",
+    "axioms": ["propext"],
+    "sorry": false,
+    "compiles": true
+  },
+  "status": "negative result (verified), not progress; no prize result claimed"
+}
